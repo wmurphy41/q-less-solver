@@ -31,8 +31,8 @@ def convert(data):
     if fmt is None:
         return "format", None
     if fmt == "HEIF":
-        import pillow_heif
-        pillow_heif.register_heif_opener(thumbnails=False, depth_images=False, decode_threads=1)
+        import pi_heif
+        pi_heif.register_heif_opener(thumbnails=False, depth_images=False, decode_threads=1)
     Image.MAX_IMAGE_PIXELS = MAX_PIXELS
     try:
         with Image.open(io.BytesIO(data), formats=[fmt]) as original:

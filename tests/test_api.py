@@ -29,6 +29,16 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.headers.get("cache-control"), "no-store")
         return response
 
+    async def test_health(self):
+        with patch.object(api, "worker") as worker:
+            response = await self.client.get("/api/health")
+            self.assertEqual(response.json(), {"status": "ok"})
+            with patch.object(api, "DATA", api.DATA / "absent"):
+                response = await self.client.get("/api/health")
+                self.assertEqual(response.status_code, 503)
+            worker.assert_not_called()
+            self.assertFalse(api.visitors.entries)
+
     async def test_real_worker(self):
         data = (await self.post(json=DATA)).json()
         self.assertEqual(data["status"], "solved")

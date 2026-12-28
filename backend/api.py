@@ -2,6 +2,7 @@
 import math
 import time
 from collections import deque
+from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal
 
@@ -91,6 +92,21 @@ def execute(address, letters):
         return error(503, "unavailable", "Solver unavailable. Try again.")
     finally:
         slot.release()
+
+
+DATA = Path(__file__).parent / "data"
+
+
+@app.get("/api/health")
+def health():
+    try:
+        for name in ("manifest.json", "words.tsv"):
+            with (DATA / name).open("rb") as source:
+                if not source.read(1):
+                    return reply({"status": "unavailable"}, 503)
+    except OSError:
+        return reply({"status": "unavailable"}, 503)
+    return reply({"status": "ok"})
 
 
 @app.post("/api/solve")

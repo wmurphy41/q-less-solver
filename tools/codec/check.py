@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from PIL import Image
-import pillow_heif
+import pi_heif
 
 
 def measure(data, expected):
@@ -24,7 +24,7 @@ def measure(data, expected):
 
 
 def main():
-    print(pillow_heif.libheif_info())
+    print(pi_heif.libheif_info())
     for i in range(378, 383):
         data = Path(f"/samples/IMG_{i:04}.HEIC").read_bytes()
         measure(data, (1200, 1600))

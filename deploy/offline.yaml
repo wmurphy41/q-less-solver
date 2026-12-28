@@ -1,0 +1,6 @@
+# Use only with local.yaml and a separate local project.
+services:
+  api:
+    volumes:
+      - ../tests/offline_api.py:/app/offline_api.py:ro
+    command: ["python", "-m", "uvicorn", "offline_api:app", "--host", "0.0.0.0", "--no-access-log", "--proxy-headers"]

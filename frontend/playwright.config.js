@@ -2,7 +2,8 @@ import { defineConfig } from '@playwright/test'
 
 const samples = !!process.env.QLESS_SAMPLE_DIR
 const base = process.env.VITE_BASE_PATH || '/'
-const origin = 'http://127.0.0.1:18152'
+const compose = process.env.QLESS_LOCAL_COMPOSE === '1'
+const origin = compose ? 'http://127.0.0.1:18164' : 'http://127.0.0.1:18152'
 const api = 'http://127.0.0.1:18151'
 export default defineConfig({
   testDir: './tests',
@@ -13,7 +14,7 @@ export default defineConfig({
     channel: process.env.BROWSER_CHANNEL || 'chrome',
     viewport: { width: 1200, height: 960 },
   },
-  webServer: [
+  webServer: compose ? [] : [
     {
       command: (process.platform === 'win32' ? '.venv\\Scripts\\python.exe' : '.venv/bin/python')
         + ' -m uvicorn ' + (samples ? 'photo_preview:app --app-dir tests' : 'backend.api:app')

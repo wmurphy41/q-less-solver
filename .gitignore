@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+deploy/api.env
 *.heic
 *.HEIC
 node_modules/
