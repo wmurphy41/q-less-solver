@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "770dd3e42d20b47bb2dd87d150db4ee5472841a7f062876592f67840f5a0b902",
+  "commit": "7e99edab8e32f9f9ea2b15f249ca8d4d67237410",
+  "counts": {
+    "50": 57871,
+    "60": 15451,
+    "70": 39729
+  },
+  "exceptions": [],
+  "filter": "[a-z]{3,12}",
+  "options": [
+    "A",
+    "1",
+    "--regions=US",
+    "--categories=",
+    "--no-word-filter",
+    "--wo-poses=abbr",
+    "--wo-pos-classes=person,surname,place,name,demonym,trademark,abbr,upper,name?,upper?,abbr?",
+    "--wo-pos-categories=nonword,special,wordpart"
+  ],
+  "release": "2026.02.25",
+  "sha256": "344cfaa83eb6d026c720aae3c98dc6b98acc55a5a0a47bf8dcae549c1af92462"
+}
