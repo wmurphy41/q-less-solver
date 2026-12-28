@@ -40,7 +40,7 @@ Rechecked the five documents, initialized local Git on main and checkpointed the
 
 **Exit checks** — Exercise all formats and supplied HEICs through confirmation, including partial results on the rules photo. Check top vs side letters on the three rolls, rotated dice, repeats, missing and extra candidates. Record live accuracy, latency and cost separately from mocks. Test camera and file fallback, replace, retake, edit and explicit Solve. Check exactly 20 MB, one byte over, mislabeled unsupported data, corrupt files, refusal, cancellation and provider timeout. Inspect temporary storage, logs and browser bundle. Simulate concurrent reservations, restart, rollover, exhausted budget and accounting failure. Confirm no blocked calls reach OpenAI and manual solving still works.
 
-**Local outcome** — Implementation 699e4f7. [Verification results](sprint-3-results.md) cover offline checks and all five authorized live reads. One of four complete images matched exactly. Keep editable confirmation. Physical camera, combined host memory and codec redistribution review remain open. No publication or deployment.
+**Local outcome** — Implementation 699e4f7. [Verification results](sprint-3-results.md) cover offline checks and all five authorized live reads. One of four complete images matched exactly. Keep editable confirmation. Physical camera, combined host memory and codec redistribution review remain open. GitHub source published and verified at 17b637d on 2026-12-28. No tag, release, image or deployment.
 
 ## 4 · Prepare and verify Lightsail delivery
 
