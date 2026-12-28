@@ -1,6 +1,6 @@
 # Sprint 4 · Local delivery results · 2026-12-28
 
-Owner approved [design 7720362](sprint-4.md). Implementation 1ebe48c on main. [Reproduction and recovery](../deploy/README.md). Local verification complete for Linux ARM64. Target preflight and owner acceptance pending. Nothing published or deployed in this sprint.
+Owner approved [design 7720362](sprint-4.md). Implementation 1ebe48c on main. [Reproduction and recovery](../deploy/README.md). Local verification complete for Linux ARM64. Read-only target inspection complete. Deployment blocked and owner acceptance pending. Nothing published or deployed in this sprint.
 
 ## Package
 
@@ -18,7 +18,15 @@ Owner approved [design 7720362](sprint-4.md). Implementation 1ebe48c on main. [R
 
 With one API CPU and 768 MiB, a synthetic 50 MP RGBA PNG reached the fake provider in 2.70 s during AEILRSTXXXXX. The real search returned timeout after 10.44 s end to end. Peak API cgroup memory was 542,257,152 bytes (517 MiB) and web 8,052,736 bytes (7.7 MiB). No API memory limit events or kills. These are sample peaks. Production CPU, upload timing, HEIC worst case and memory competition with other apps remain unknown.
 
+## Lightsail preflight · 2026-12-28
+
+- Confirmed the owner-supplied domain using strict SSH verification against an existing trusted key. The hostname matched the supplied private address. Dynamic public IPs should not be embedded in deployment files. No server or SSH configuration changed.
+- Linux x86-64, two logical CPUs, 412 MiB usable RAM, 158–168 MiB available across two snapshots and about 235 MiB swap already used. Root disk had 7.2 GiB free. The ARM64 test API peak alone exceeded this host’s total RAM. The sample is not an x86 benchmark. Do not rely on swap or a container limit to supply missing physical memory.
+- Docker 29.10.2 and Compose 5.8.1. Existing Flashcards and Sudoku stacks have separate Compose directories and loopback ports matching the saved pattern. Proposed ports 8002 and 8083 were free at inspection. GHCR configuration was present, pull authorization untested. The new app directory and forwarded peer remain unverified.
+- Existing nginx serves both path prefixes over port 80. Public HTTP returned 200, HTTPS timed out and there was no 443 listener. Hold public delivery. Recommend evaluating 2 GiB RAM and a valid, renewable certificate for the domain with the owner. Recheck memory under representative load, DNS, inbound HTTPS, neighboring routes and proxy trust before deployment. No resize, DNS, certificate, firewall or nginx change authorized.
+- Both images also built locally for linux/amd64 under emulation. The API solved CDEHKLLNORST and web nginx passed its configuration test. No native performance or full x86-64 regression claim.
+
 ## Outstanding
 
-- Confirm the intended SSH target. No connection attempted. Check HTTPS, capacity, ports, paths, registry access and proxy peer read-only. Rebuild and rerun for any different target architecture. Verify device camera, mobile Safari, neighboring routes and actual running digests only when possible. Existing Sprint 3 accuracy limitations remain. No new live provider evaluation authorized.
-- Proposed v1.0.0. GitHub main verified at 17b637d. No tracked workflows, active local Git hooks or public GitHub Actions workflows found. External integrations remain unknown. Recheck before publication. Source action would be a fast-forward of main only. Proposed image names are ghcr.io/wmurphy41/q-less-solver-api:v1.0.0 and ghcr.io/wmurphy41/q-less-solver-web:v1.0.0. Hold image publication and deployment until the target is verified and exact actions approved separately.
+- Resolve capacity and HTTPS first. Repeat the full delivery suite on the chosen target architecture. Verify device camera, mobile Safari, neighboring routes and actual running digests only when possible. Existing Sprint 3 accuracy limitations remain. No new live provider evaluation authorized.
+- Proposed v1.0.0. GitHub main verified at 17b637d. No tracked workflows, active local Git hooks or public GitHub Actions workflows found. External integrations remain unknown. Recheck before publication. Source action would be a fast-forward of main only. Proposed image names are ghcr.io/wmurphy41/q-less-solver-api:v1.0.0 and ghcr.io/wmurphy41/q-less-solver-web:v1.0.0. Hold image publication and deployment until host blockers are resolved and exact actions approved separately.
