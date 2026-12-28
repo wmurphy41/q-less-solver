@@ -1,6 +1,6 @@
 # Sprint 2 · Solve manually in the browser
 
-Proposed 2026-12-28 · Owner design approval pending · [Build plan](build-plan.md) · [Overall design](design.md)
+Approved 2026-12-28 · [Local verification](sprint-2-results.md) · [Build plan](build-plan.md) · [Overall design](design.md)
 
 ## Goal and boundaries
 
