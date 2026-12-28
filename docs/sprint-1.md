@@ -1,6 +1,6 @@
 # Sprint 1 · Local solver and image feasibility
 
-Design for approval · 2026-12-28 · [Approved design](design.md) · [Plan](build-plan.md)
+Approved design · [Verification results](sprint-1-results.md) · 2026-12-28 · [Approved design](design.md) · [Plan](build-plan.md)
 
 ## Goal and boundaries
 

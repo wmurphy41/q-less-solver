@@ -1,6 +1,6 @@
 # Version-one build plan
 
-Approved 2026-12-28. [Sprint 1 design](sprint-1.md) awaits owner approval. No sprint implemented, verified or accepted. Sprints 2–4 await detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
+Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner acceptance pending. Sprints 2–4 await detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
 
 ## Setup complete
 
@@ -11,6 +11,8 @@ Rechecked the five documents, initialized local Git on main and checkpointed the
 **Result** — Local Python demonstration from twelve letters to a printed board and word list or a precise outcome. Covers game rules, dictionary, search and validation, examples 4–6 and the decoding part of 1.
 
 **Depends on** setup and approved sprint design. Build the pinned US list, independent validator, deterministic search and timed worker. Check HEIC decoding in the intended Linux environment early. Exclude web UI, live recognition and hosting. **Publication class** — source-only.
+
+**Local outcome** — [Results](sprint-1-results.md) record 12 passing tests, three solved reference rolls and five successful HEIC decodes. Retain the ten-second limit. Confirm production codec distribution terms and memory capacity before release. No publication.
 
 **Exit checks**
 
