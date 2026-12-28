@@ -1,58 +1,43 @@
-"""Local-only HEIC feasibility check. Never writes full images."""
-import base64
+"""Offline Linux measurement of the application decoder in fresh children."""
 import io
 import json
 import resource
+import subprocess
 import sys
 import time
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image
+import pillow_heif
 
 
-def convert(source):
-    with Image.open(source, formats=["HEIF"]) as image:
-        size = image.size
-        image.thumbnail((1600, 1600))
-        oriented = ImageOps.exif_transpose(image).convert("RGB")
-        oriented.info.clear()
-        result = io.BytesIO()
-        oriented.save(result, "JPEG", quality=88)
-        result.seek(0)
-        with Image.open(result) as check:
-            check.load()
-            assert not check.getexif() and "icc_profile" not in check.info
-            return size, check.size, result.getbuffer().nbytes, oriented
+def measure(data, expected):
+    start = time.perf_counter()
+    result = subprocess.run([sys.executable, "-I", "-B", "/check/decoder.py"],
+                            input=data, capture_output=True, check=True, timeout=12)
+    with Image.open(io.BytesIO(result.stdout)) as check:
+        check.load()
+        assert check.format == "JPEG" and check.size == expected
+        assert not check.getexif() and "icc_profile" not in check.info
+    print(json.dumps(dict(bytes=len(result.stdout), seconds=round(time.perf_counter()-start, 3),
+                          peak_child_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)))
 
 
 def main():
-    try:
-        import pillow_heif
-        pillow_heif.register_heif_opener()
-    except (ImportError, OSError):
-        sys.exit("HEIC decoder unavailable")
-    print(pillow_heif.libheif_info(), file=sys.stderr)
+    print(pillow_heif.libheif_info())
     for i in range(378, 383):
-        path = Path(f"/samples/IMG_{i:04}.HEIC")
-        start = time.perf_counter()
-        with path.open("rb") as file:
-            size, output, length, image = convert(file)
-        print(json.dumps(dict(sample=i, size=size, output=output, bytes=length,
-                              seconds=round(time.perf_counter()-start, 3),
-                              peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)))
-        if "--preview" in sys.argv:
-            image.thumbnail((240, 320))
-            preview = io.BytesIO()
-            image.save(preview, "JPEG")
-            print(base64.b64encode(preview.getvalue()).decode())
-        image.close()
-    with path.open("rb") as file:
-        try:
-            convert(io.BytesIO(file.read(128)))
-        except (OSError, ValueError):
-            print("Truncated input rejected")
-        else:
-            sys.exit("Unexpected success on truncated input")
+        data = Path(f"/samples/IMG_{i:04}.HEIC").read_bytes()
+        measure(data, (1200, 1600))
+    bad = subprocess.run([sys.executable, "-I", "/check/decoder.py"],
+                         input=data[:128], capture_output=True, check=True, timeout=12)
+    assert bad.stdout in (b"unreadable", b"format")
+    print("Truncated input rejected")
+    if "--large" in sys.argv:
+        print("Synthetic 50 MP RGBA PNG")
+        with io.BytesIO() as buf:
+            with Image.new("RGBA", (10000, 5000), (50, 125, 140, 150)) as image:
+                image.save(buf, format="PNG")
+            measure(buf.getvalue(), (1600, 800))
 
 
 if __name__ == "__main__":

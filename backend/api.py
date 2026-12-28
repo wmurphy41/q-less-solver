@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 
+from .recognition import service
 from .solver.validation import Board, normalize
 from .solver.worker import worker
 
@@ -32,28 +33,31 @@ class Outcome(BaseModel):
 
 
 class Visitors:
-    """Access only while holding the solve slot. Never store rolls."""
+    """Access only while holding the corresponding service slot. Never store rolls."""
 
-    def __init__(self, capacity=1024):
+    def __init__(self, capacity=1024, limit=10, window=60):
+        self.limit = limit
+        self.window = window
         self.capacity = capacity
         self.entries = {}
 
     def admit(self, address, now):
         for key, times in list(self.entries.items()):
-            while times and times[0] <= now - 60:
+            while times and times[0] <= now - self.window:
                 times.popleft()
             if not times:
                 del self.entries[key]
         if address not in self.entries and len(self.entries) >= self.capacity:
-            return 60
+            return self.window
         times = self.entries.setdefault(address, deque())
-        if len(times) >= 10:
-            return math.ceil(times[0] + 60 - now)
+        if len(times) >= self.limit:
+            return math.ceil(times[0] + self.window - now)
         times.append(now)
         return 0
 
 
 visitors = Visitors()
+photo_visitors = Visitors(limit=5, window=3600)
 
 
 def reply(body, status=200, retry=None):
@@ -104,3 +108,8 @@ async def solve_roll(request: Request):
         return error(422, "roll", "Enter exactly twelve letters A-Z.")
     address = request.client.host if request.client else "local"
     return await run_in_threadpool(execute, address, letters)
+
+
+@app.post("/api/recognize")
+async def recognize_roll(request: Request):
+    return await service.recognize(request, photo_visitors, reply, error)

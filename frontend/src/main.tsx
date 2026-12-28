@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client'
+import { Photo, recognize } from './photo'
 import { useEffect, useRef, useState } from 'react'
 import { solve, unavailable, type Board, type Result } from './client'
 import './style.css'
@@ -24,7 +25,7 @@ function Header() {
       </g>
     </svg>
     <h1>Q-less <em>Solver</em></h1>
-    <p>Enter the 12 letters on top of your dice.</p>
+    <p>Read a photo or type the letters on your dice.</p>
   </header>
 }
 
@@ -58,21 +59,24 @@ function Solution({ board }: { board: Board }) {
 
 type Edit = (index: number, value: string, paste?: boolean) => void
 
-function Editor({ letters, edit, invalid }: {letters: string[]; edit: Edit; invalid: boolean}) {
+function Editor({ letters, edit, invalid, remove }: {
+  letters: string[]; edit: Edit; invalid: boolean; remove: (index: number) => void
+}) {
   // A thirteenth keystroke must not silently replace the final die.
   const atEnd = useRef(false)
   function enter(i: number, value: string, paste = false) {
-    if (!paste && value && atEnd.current && i === 11 && letters[i]) {
+    if (!paste && value && atEnd.current && i === letters.length - 1 && letters[i]) {
       atEnd.current = false
-      edit(12, value)
+      edit(letters.length, value)
       return
     }
     edit(i, value, paste)
-    atEnd.current = i + value.length === 12 && /^[A-Za-z]+$/.test(value)
+    atEnd.current = i + value.length === letters.length && /^[A-Za-z]+$/.test(value)
   }
   return <div className="tiles" role="group" aria-label="Roll letters">
     {letters.map((ch, i) =>
-      <input key={i} id={'tile-'+i} className="tile" aria-label={'Letter ' + (i+1)}
+      <div key={i} className="slot">
+      <input id={'tile-'+i} className="tile" aria-label={'Letter ' + (i+1)}
         aria-describedby={invalid ? 'entry-error' : undefined}
         type="text" autoComplete="off" autoCorrect="off" autoCapitalize="characters"
         spellCheck={false} value={ch} placeholder="·"
@@ -90,7 +94,10 @@ function Editor({ letters, edit, invalid }: {letters: string[]; edit: Edit; inva
         }}
         onPaste={e => { e.preventDefault(); enter(i, e.clipboardData.getData('text'), true) }}
         onChange={e => enter(i, e.currentTarget.value)}
-      />)}
+      />
+      {letters.length > 12 && <button className="remove" aria-label={'Remove tile ' + (i+1)}
+        onClick={() => remove(i)}>×</button>}
+      </div>)}
   </div>
 }
 
@@ -105,20 +112,26 @@ function App() {
   const [error, setError] = useState('')
   const [result, setResult] = useState<Result>()
   const [pending, setPending] = useState(false)
+  const [reading, setReading] = useState(false)
+  const [fromPhoto, setFromPhoto] = useState(false)
+  const [notice, setNotice] = useState('')
   const active = useRef<AbortController | null>(null)
   const count = letters.filter(Boolean).length
-  const ready = count === 12 && !error && !pending
+  const ready = count === 12 && letters.length === 12 && !error && !pending && !reading
 
   function clearResult() {
     active.current?.abort()
     active.current = null
     setPending(false)
+    setReading(false)
+    setNotice('')
     setResult(undefined)
     setError('')
   }
 
   function reset() {
     clearResult()
+    setFromPhoto(false)
     setLetters(blank())
     focusTile(0)
   }
@@ -126,6 +139,7 @@ function App() {
   useEffect(() => {
     function clearPage() {
       clearResult()
+      setFromPhoto(false)
       setLetters(blank())
     }
     window.addEventListener('pagehide', clearPage)
@@ -142,7 +156,7 @@ function App() {
       setError('Use one letter A–Z per tile. Re-enter a letter to continue.')
       return
     }
-    if (i + value.length > 12) {
+    if (i + value.length > letters.length) {
       setError('Only 12 letters fit. Select a tile to correct it or paste from the first tile.')
       return
     }
@@ -150,7 +164,40 @@ function App() {
     if (!value) next[i] = ''
     else next.splice(i, value.length, ...value.toUpperCase())
     setLetters(next)
-    focusTile(Math.min(i + value.length, 11))
+    focusTile(Math.min(i + value.length, letters.length - 1))
+  }
+
+  function remove(i: number) {
+    clearResult()
+    setLetters(letters.filter((_, index) => index !== i))
+    focusTile(Math.min(i, letters.length - 2))
+  }
+
+  async function readPhoto(file: File) {
+    clearResult()
+    const controller = new AbortController()
+    active.current = controller
+    setReading(true)
+    const timer = window.setTimeout(() => controller.abort(), 75000)
+    try {
+      const next = await recognize(file, controller.signal)
+      if (active.current !== controller) return
+      setLetters(next)
+      setFromPhoto(true)
+      const empty = next.indexOf('')
+      if (empty >= 0) requestAnimationFrame(() => {
+        if (active.current === null) document.getElementById('tile-' + empty)?.focus()
+      })
+    } catch (err) {
+      if (active.current === controller)
+        setNotice(err instanceof Error ? err.message : 'Try another photo or enter letters manually.')
+    } finally {
+      clearTimeout(timer)
+      if (active.current === controller) {
+        active.current = null
+        setReading(false)
+      }
+    }
   }
 
   async function submit() {
@@ -177,12 +224,21 @@ function App() {
   return <main>
     <Header/>
     <div className="card">
+      <Photo reading={reading} replace={fromPhoto} choose={readPhoto}
+        cancel={() => { clearResult(); focusTile(0) }}/>
       <section aria-labelledby="roll">
         <div className="row">
           <h2 id="roll">Your roll</h2>
           <span className="count" aria-live="polite">{count} of 12</span>
         </div>
-        <Editor letters={letters} edit={edit} invalid={!!error}/>
+        <div aria-live="polite" className="photo-status">
+          {reading ? 'Reading dice…' : notice || (fromPhoto && (
+            letters.length > 12 ? 'Remove extra tiles with × until 12 remain, or retake the photo.'
+              : count < 12 ? 'Fill the missing letters or retake the photo.'
+                : 'Check every letter before solving.'
+          ))}
+        </div>
+        <Editor letters={letters} edit={edit} invalid={!!error} remove={remove}/>
         {error && <p id="entry-error" role="alert">{error}</p>}
         <div className="actions">
           <button className="solve" disabled={!ready} onClick={submit}>

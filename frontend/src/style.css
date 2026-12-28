@@ -46,7 +46,7 @@ h2 { font-size: 28px; letter-spacing: -.035em; }
   color: var(--red);
   padding: 0;
 }
-input { aspect-ratio: 1; appearance: none; }
+input.tile { display: block; aspect-ratio: 1; appearance: none; }
 input::placeholder { color: #b9a983; opacity: 1; }
 input:hover { border-color: #aa9061; }
 :focus-visible, input:focus { outline: 3px solid #28725d; outline-offset: 3px; }
@@ -90,4 +90,25 @@ li { color: var(--red); font-weight: 700; letter-spacing: .04em; overflow-wrap: 
   button { padding: 0 14px; font-size: 16px; min-height: 48px; }
   .words { justify-content: start; gap: 16px 30px; }
 
+}
+.photo { text-align: center; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid #dedcd2; }
+.photo-buttons { display: flex; justify-content: center; gap: 10px; margin: 14px auto 10px; }
+.photo-buttons button { flex: 1; max-width: 220px; background: #f2f6ef; }
+.photo-buttons button:hover { background: #e4eee4; }
+.photo-buttons button:disabled { opacity: .6; cursor: default; }
+.formats, .privacy { font-size: 14px; color: var(--muted); }
+.privacy { max-width: 640px; margin: 8px auto 0; line-height: 1.45; }
+.privacy a { color: #205a4a; }
+.manual { margin: 10px auto 0; }
+.photo-status:not(:empty) { margin: -6px 0 16px; color: #71432e; font-weight: 500; }
+.slot { min-width: 0; }
+.remove { font-size: 24px; border: 0; margin-top: 5px; min-height: 40px; width: 100%; padding: 0; color: var(--red); }
+@media (max-width: 735px) {
+  .photo { font-size: 15px; padding-bottom: 16px; margin-bottom: 16px; }
+  .privacy, .formats { font-size: 13px; }
+  .photo-buttons button { padding: 0 4px; gap: 5px; font-size: 15px; }
+  .photo-buttons { gap: 6px; }
+}
+@media (max-width: 370px) {
+  .photo-buttons button svg { display: none; }
 }
