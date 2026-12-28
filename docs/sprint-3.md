@@ -1,6 +1,6 @@
 # Sprint 3 · Read a roll and confirm the letters
 
-Proposed 2026-12-28 · Owner approval pending · [Overall design](design.md) · [Build plan](build-plan.md)
+Approved 2026-12-28 including five live reference calls · [Local results](sprint-3-results.md) · [Overall design](design.md) · [Build plan](build-plan.md)
 
 ## Goal and boundaries
 

@@ -1,10 +1,10 @@
 # Q-less Solver
 
-Enter twelve physical dice by hand in the local browser app or use the Python command line. Photo recognition is deferred to Sprint 3. [Requirements](requirements.md) · [Design](docs/design.md) · [Build plan](docs/build-plan.md) · [Resume](docs/workflow/current-work.md)
+Read a physical roll from a photo or enter twelve letters manually. Check every tile and select **Solve** for one validated crossword. [Requirements](requirements.md) · [Design](docs/design.md) · [Build plan](docs/build-plan.md) · [Resume](docs/workflow/current-work.md)
 
-## Manual web app
+## Local web app
 
-Tested with Python 3.13 and Node 24. No OpenAI credentials required. From the project root in PowerShell, install once and start the API.
+Tested with Python 3.13 and Node 24. Manual entry requires no credentials. From the project root in PowerShell, install once and start the API. For photos, complete the optional setup below before starting the API.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -24,6 +24,14 @@ Open the local address printed by Vite. Paste `CDEHKLLNORST` into the first tile
 
 Use one API process. It admits one solve at a time and ten solves per minute per direct client IP. Users behind the same proxy share that limit. The local servers are for development only. Configure trusted forwarding before hosting.
 
+## Optional photo recognition
+
+Provide `OPENAI_API_KEY` in the backend process environment only. Keep it out of frontend configuration, source, logs and shell history. After installing dependencies, initialize the ledger once from the project root with `.\.venv\Scripts\python.exe -m backend.recognition.budget init`. It defaults to ignored `.work/recognition.sqlite3`. For persistent hosting set `QLESS_LEDGER` to a private persistent file path before initialization and use the same setting at runtime. Preserve that file across restarts. Initialization refuses to overwrite it. A missing or broken ledger disables recognition. Restore the existing ledger if lost to avoid forgetting prior reservations.
+
+Choosing a file or taking a photo starts one read. The camera control may open a picker depending on the device. Use a still HEIC, JPEG, PNG or WebP up to 20,000,000 bytes and 50 million pixels. The server creates a metadata-stripped JPEG, at most 1600 pixels per side, and sends it to OpenAI. Images are processed in memory. [Provider retention rules](https://developers.openai.com/api/docs/guides/your-data/) apply. Correct missing letters and remove extras with ×. Even an exact count may contain misreads.
+
+One photo at a time, five admitted attempts per direct client IP per rolling hour. Invalid uploads after admission count. Each outbound attempt reserves two cents against $8 per UTC month, including uncertain outcomes. Actual billed usage may differ. Reset cannot recall an already dispatched request. Use manual entry during outages or limits.
+
 ## Verify locally
 
 Run from the root after installing both sets of dependencies. The browser suite starts its own loopback servers on ports 18151 and 18152 and uses installed Chrome. Set `BROWSER_CHANNEL` to `msedge` to use Edge instead.
@@ -37,6 +45,8 @@ npm.cmd test
 ```
 
 For a prefix check, set `$env:VITE_BASE_PATH='/q-less-solver/'` before both build and test in a separate PowerShell session. Rebuild without it for a root preview. The proxy uses `SOLVER_ORIGIN` when set, otherwise http://127.0.0.1:8000.
+
+The default tests use no live recognition. To run the separate offline browser check, set `QLESS_SAMPLE_DIR` to the absolute directory of IMG_0378.HEIC through IMG_0382.HEIC in a separate terminal and run `npm.cmd test` in frontend after building. This selects only the reference test and starts an isolated local API with a fake provider. Never use its test server for real recognition.
 
 ## Command line
 
@@ -62,15 +72,15 @@ Compare all three files against backend/data before replacing any baseline. A ch
 
 ## Local measurements
 
-On Linux run `python -m tools.benchmark` for fixture timings. For the separate Docker HEIC check, set the PowerShell variable `$folder` to the original reference directory. Bind only the five files. The optional `--preview` flag emits base64 thumbnails to stdout for inspection only. Avoid redirecting previews to logs.
+On Linux run `python -m tools.benchmark` for fixture timings. For the separate Docker HEIC check, set the PowerShell variable `$folder` to the original reference directory. Bind the five photos and application decoder read-only. The optional `--large` flag adds a synthetic 50 MP PNG.
 
 ```powershell
-docker build -t q-less-codec:s1 tools/codec
+docker build -t q-less-codec:s3 tools/codec
 $mounts = foreach ($i in 378..382) {
     '--mount'
     "type=bind,source=$folder\IMG_0$i.HEIC,target=/samples/IMG_0$i.HEIC,readonly"
 }
-docker run --rm --network none --read-only --cpus=1 --memory=512m @mounts q-less-codec:s1
+docker run --rm --network none --read-only --cpus=1 --memory=768m @mounts --mount "type=bind,source=$pwd\backend\recognition\decoder.py,target=/check/decoder.py,readonly" q-less-codec:s3 --large
 ```
 
 Use the codec image locally only. Inspect the [binary wheel notices](https://github.com/bigcat88/pillow_heif/blob/v1.3.0/LICENSES_bundled.txt) and resolve production packaging before distributing an image.

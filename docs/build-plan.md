@@ -1,6 +1,6 @@
 # Version-one build plan
 
-Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) approved. Local verification complete. Owner accepted Sprint 2 on 2026-12-28. [Sprint 3 design](sprint-3.md) awaits owner approval. Sprint 4 awaits detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
+Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) approved. Local verification complete. Owner accepted Sprint 2 on 2026-12-28. [Sprint 3 design](sprint-3.md) approved. Local verification complete. Owner acceptance pending. Sprint 4 awaits detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
 
 ## Setup complete
 
@@ -39,6 +39,8 @@ Rechecked the five documents, initialized local Git on main and checkpointed the
 **Depends on** sprints 1–2, verified codec, model pricing and approved test inputs for external processing. Integrate recognition, upload bounds, cleanup, provider notice, limits and persistent monthly reservations. Exclude shared hosting changes. **Publication class** — application release, pending device and provider checks. Camera support varies. Recognition can misread twelve plausible letters.
 
 **Exit checks** — Exercise all formats and supplied HEICs through confirmation, including partial results on the rules photo. Check top vs side letters on the three rolls, rotated dice, repeats, missing and extra candidates. Record live accuracy, latency and cost separately from mocks. Test camera and file fallback, replace, retake, edit and explicit Solve. Check exactly 20 MB, one byte over, mislabeled unsupported data, corrupt files, refusal, cancellation and provider timeout. Inspect temporary storage, logs and browser bundle. Simulate concurrent reservations, restart, rollover, exhausted budget and accounting failure. Confirm no blocked calls reach OpenAI and manual solving still works.
+
+**Local outcome** — Implementation 699e4f7. [Verification results](sprint-3-results.md) cover offline checks and all five authorized live reads. One of four complete images matched exactly. Keep editable confirmation. Physical camera, combined host memory and codec redistribution review remain open. No publication or deployment.
 
 ## 4 · Prepare and verify Lightsail delivery
 
