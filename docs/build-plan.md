@@ -1,6 +1,6 @@
 # Version-one build plan
 
-Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) approved. Local verification complete. Owner accepted Sprint 2 on 2026-12-28. [Sprint 3 design](sprint-3.md) approved. Local verification complete. Owner accepted Sprint 3 on 2026-12-28. Sprint 4 awaits detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
+Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) approved. Local verification complete. Owner accepted Sprint 2 on 2026-12-28. [Sprint 3 design](sprint-3.md) approved. Local verification complete. Owner accepted Sprint 3 on 2026-12-28. [Sprint 4 design](sprint-4.md) proposed 2026-12-28. Owner approval pending. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
 
 ## Setup complete
 
