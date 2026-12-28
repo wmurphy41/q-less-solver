@@ -1,6 +1,6 @@
 # Version-one build plan
 
-Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) approved. Local verification complete. Owner accepted Sprint 2 on 2026-12-28. [Sprint 3 design](sprint-3.md) approved. Local verification complete. Owner accepted Sprint 3 on 2026-12-28. [Sprint 4 design](sprint-4.md) proposed 2026-12-28. Owner approval pending. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
+Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) approved. Local verification complete. Owner accepted Sprint 2 on 2026-12-28. [Sprint 3 design](sprint-3.md) approved. Local verification complete. Owner accepted Sprint 3 on 2026-12-28. [Sprint 4 design](sprint-4.md) approved 2026-12-28. Local package verified. Target preflight and owner acceptance pending. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
 
 ## Setup complete
 
@@ -49,6 +49,8 @@ Rechecked the five documents, initialized local Git on main and checkpointed the
 **Depends on** prior increments and read-only verification of actual host configuration and capacity. Package two images, Compose, health checks, isolated volume and proposed proxy changes. Exclude unrelated infrastructure, landing page changes and automated deployment. **Publication class** — deployment with separately authorized source and image actions. Local success leaves live status unknown.
 
 **Exit checks** — Run local production builds and Compose smoke checks under the intended prefix. Verify asset and API routing, upload size, cleanup, timeouts, resource contention, limits, secret isolation and counter persistence. Prepare versioned references and recovery steps. After authorized deployment verify exact digests, health, phone and desktop flows, manual fallback, photo processing, logs and neighboring routes. Record any unavailable checks and partial publication state.
+
+**Local outcome** — Implementation 1ebe48c. [Results](sprint-4-results.md) cover both ARM64 images, offline Compose, all formats, simultaneous load, visitor limits and budget persistence. [Runbook](../deploy/README.md) covers verification and recovery. Confirm the intended Lightsail host, verify capacity, architecture, proxy and HTTPS, then finalize the publication proposal. Physical device checks and owner acceptance remain open. No Sprint 4 publication or deployment.
 
 ## Gates for every sprint
 

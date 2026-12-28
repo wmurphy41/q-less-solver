@@ -2,6 +2,10 @@
 
 Read a physical roll from a photo or enter twelve letters manually. Check every tile and select **Solve** for one validated crossword. [Requirements](requirements.md) · [Design](docs/design.md) · [Build plan](docs/build-plan.md) · [Resume](docs/workflow/current-work.md)
 
+## Production packaging
+
+See the [Compose and nginx runbook](deploy/README.md) for local offline checks, deployment prerequisites and recovery. [Sprint 4 results](docs/sprint-4-results.md) distinguish local verification from deployment. The API uses [pi-heif and bundled LGPLv3 libraries](backend/HEIC-NOTICE.md) for HEIC decoding.
+
 ## Local web app
 
 Tested with Python 3.13 and Node 24. Manual entry requires no credentials. From the project root in PowerShell, install once and start the API. For photos, complete the optional setup below before starting the API.
@@ -22,7 +26,7 @@ npm.cmd run dev -- --host 127.0.0.1
 
 Open the local address printed by Vite. Paste `CDEHKLLNORST` into the first tile, then select **Solve**. Use **Reset** for another roll. Stop each server with Ctrl+C. On POSIX use `python3.13`, `.venv/bin/python` and `npm` instead of the Windows commands.
 
-Use one API process. It admits one solve at a time and ten solves per minute per direct client IP. Users behind the same proxy share that limit. The local servers are for development only. Configure trusted forwarding before hosting.
+Use one API process. It admits one solve at a time and ten solves per minute per direct client IP. Users behind the same address share that limit. The local servers are for development only. Verify the trusted forwarding peer before hosting.
 
 ## Optional photo recognition
 
@@ -75,12 +79,12 @@ Compare all three files against backend/data before replacing any baseline. A ch
 On Linux run `python -m tools.benchmark` for fixture timings. For the separate Docker HEIC check, set the PowerShell variable `$folder` to the original reference directory. Bind the five photos and application decoder read-only. The optional `--large` flag adds a synthetic 50 MP PNG.
 
 ```powershell
-docker build -t q-less-codec:s3 tools/codec
+docker build -t q-less-codec:s4 tools/codec
 $mounts = foreach ($i in 378..382) {
     '--mount'
     "type=bind,source=$folder\IMG_0$i.HEIC,target=/samples/IMG_0$i.HEIC,readonly"
 }
-docker run --rm --network none --read-only --cpus=1 --memory=768m @mounts --mount "type=bind,source=$pwd\backend\recognition\decoder.py,target=/check/decoder.py,readonly" q-less-codec:s3 --large
+docker run --rm --network none --read-only --cpus=1 --memory=768m @mounts --mount "type=bind,source=$pwd\backend\recognition\decoder.py,target=/check/decoder.py,readonly" q-less-codec:s4 --large
 ```
 
-Use the codec image locally only. Inspect the [binary wheel notices](https://github.com/bigcat88/pillow_heif/blob/v1.3.0/LICENSES_bundled.txt) and resolve production packaging before distributing an image.
+Keep the standalone codec probe local. The production API image includes matching decoder sources and notices.

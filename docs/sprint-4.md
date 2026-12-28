@@ -1,6 +1,6 @@
 # Sprint 4 · Prepare and verify Lightsail delivery
 
-**Proposed 2026-12-28 · awaiting design approval.** [Overall design](design.md) · [Build plan](build-plan.md) · [Sprint 3 evidence](sprint-3-results.md)
+**Approved 2026-12-28.** [Local results](sprint-4-results.md) · [Runbook](../deploy/README.md) · [Overall design](design.md) · [Build plan](build-plan.md) · [Sprint 3 evidence](sprint-3-results.md)
 
 ## Goal and boundaries
 
