@@ -1,10 +1,10 @@
 # Version-one build plan
 
-Proposed 2026-12-28. All sprints await design, implementation, verification and owner acceptance. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
+Approved 2026-12-28. [Sprint 1 design](sprint-1.md) awaits owner approval. No sprint implemented, verified or accepted. Sprints 2–4 await detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
 
-## Setup after approval
+## Setup complete
 
-The development directory existed, empty and outside Git. Recheck before initialization, create local Git on main and checkpoint only the reviewed baseline and documentation. Inspect any newly discovered history before proceeding. No remote creation or publication implied.
+Rechecked the five documents, initialized local Git on main and checkpointed the original baseline and proposal in 132b76c. No remote configured or publication performed.
 
 ## 1 · Prove the solver and check photo feasibility
 

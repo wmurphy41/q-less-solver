@@ -1,6 +1,6 @@
 # Q-less Solver v1
 
-Proposed 2026-12-28. Owner review pending. [Build plan](build-plan.md) · [Handoff](workflow/current-work.md)
+Approved 2026-12-28, including recommended defaults. Sprint designs require separate approval. [Build plan](build-plan.md) · [Handoff](workflow/current-work.md)
 
 ## Baseline and goal
 
