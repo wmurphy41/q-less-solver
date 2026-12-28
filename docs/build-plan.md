@@ -30,7 +30,7 @@ Rechecked the five documents, initialized local Git on main and checkpointed the
 
 **Exit checks** — Build and lint. Test API and browser with no key and no provider requests. Eleven, thirteen, nonletters and multi-character tiles fail. Lowercase normalizes. Exercise the known roll, exhaustion, timeout, busy and worker failure with controlled fixtures. Confirm working state, correction, retry, reset during a request and no history. Compare exact coordinates and word order on phone and desktop including a 12-wide fixture. Check limits and recovery.
 
-**Local outcome** — Implementation e65239b. [Verification results](sprint-2-results.md) record 17 passing Python tests, 8 passing browser checks at both base paths, build and lint success. Physical device checks remain open. No publication or deployment.
+**Local outcome** — Implementation e65239b. [Verification results](sprint-2-results.md) record 17 passing Python tests, 8 passing browser checks at both base paths, build and lint success. Physical device checks remain open. GitHub source published and verified at 76534f3 on 2026-12-28. No tag, release, image or deployment.
 
 ## 3 · Read a roll and confirm it
 
