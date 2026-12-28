@@ -1,6 +1,6 @@
 # Sprint 1 results · 2026-12-28
 
-Implementation bf4a2b3 on main. Local verification complete, owner acceptance pending. [Approved scope](sprint-1.md) · [Reproduction commands](../README.md)
+Implementation bf4a2b3 on main. Local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Approved scope](sprint-1.md) · [Reproduction commands](../README.md)
 
 ## Correctness
 
