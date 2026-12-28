@@ -1,6 +1,6 @@
 # Sprint 3 results · 2026-12-28
 
-Implementation 699e4f7 on main. [Approved scope](sprint-3.md) · [Reproduction](../README.md). Local implementation and verification complete. Owner acceptance pending. No release or deployment.
+Implementation 699e4f7 on main. [Approved scope](sprint-3.md) · [Reproduction](../README.md). Local implementation and verification complete. Owner accepted Sprint 3 on 2026-12-28. No release or deployment.
 
 ## Live evaluation
 
