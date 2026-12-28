@@ -1,10 +1,10 @@
 # Version-one build plan
 
-Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. Sprints 2–4 await detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
+Approved 2026-12-28. [Sprint 1 design](sprint-1.md) approved. Implementation bf4a2b3 and local verification complete. Owner accepted Sprint 1 on 2026-12-28. [Sprint 2 design](sprint-2.md) awaits approval. Sprints 3–4 await detailed design. Numbers below reference the [baseline acceptance examples](../requirements.md). [Overall design](design.md) supplies shared contracts and exclusions. All backlog items stay excluded.
 
 ## Setup complete
 
-Rechecked the five documents, initialized local Git on main and checkpointed the original baseline and proposal in 132b76c. No remote configured or publication performed.
+Rechecked the five documents, initialized local Git on main and checkpointed the original baseline and proposal in 132b76c. The initial checkpoint was local only.
 
 ## 1 · Prove the solver and check photo feasibility
 
@@ -12,7 +12,7 @@ Rechecked the five documents, initialized local Git on main and checkpointed the
 
 **Depends on** setup and approved sprint design. Build the pinned US list, independent validator, deterministic search and timed worker. Check HEIC decoding in the intended Linux environment early. Exclude web UI, live recognition and hosting. **Publication class** — source-only.
 
-**Local outcome** — [Results](sprint-1-results.md) record 12 passing tests, three solved reference rolls and five successful HEIC decodes. Retain the ten-second limit. Confirm production codec distribution terms and memory capacity before release. No publication.
+**Local outcome** — [Results](sprint-1-results.md) record 12 passing tests, three solved reference rolls and five successful HEIC decodes. Retain the ten-second limit. Confirm production codec distribution terms and memory capacity before release. Owner approved source-only publication. Public GitHub main verified at f537423 on 2026-12-28.
 
 **Exit checks**
 
