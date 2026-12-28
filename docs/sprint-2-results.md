@@ -1,6 +1,6 @@
 # Sprint 2 results · 2026-12-28
 
-[Approved scope](sprint-2.md) · [Run and test commands](../README.md) · Implementation e65239b on main. Local verification passed. Owner acceptance pending.
+[Approved scope](sprint-2.md) · [Run and test commands](../README.md) · Implementation e65239b on main. Local verification passed. Owner accepted Sprint 2 on 2026-12-28.
 
 ## Delivered
 
@@ -23,4 +23,4 @@ Windows ARM64, Python 3.13.7, Node 24.22.1 and npm 12.2.1. Ran the [documented c
 
 The responsive checks used Chrome viewport sizes. Physical phone keyboards, Safari, screen-reader speech, production reverse proxy and live capacity remain unverified. Local proxy clients share a rate bucket. A cancelled browser request can leave a solve running briefly. The local preview uses the compiled root build. No deployment, release, tag, push or image publication.
 
-For owner review, try the reference roll, edit one letter, then reset and enter twelve Zs. Expect an exact board and word list, clearing on edit, then dictionary-qualified exhaustion. Record acceptance or requested corrections before publication preparation.
+For regression checks, try the reference roll, edit one letter, then reset and enter twelve Zs. Expect an exact board and word list, clearing on edit, then dictionary-qualified exhaustion.
