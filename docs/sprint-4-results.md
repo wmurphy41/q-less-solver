@@ -18,7 +18,7 @@ Owner approved [design 7720362](sprint-4.md). Implementation 1ebe48c on main. [R
 
 With one API CPU and 768 MiB, a synthetic 50 MP RGBA PNG reached the fake provider in 2.70 s during AEILRSTXXXXX. The real search returned timeout after 10.44 s end to end. Peak API cgroup memory was 542,257,152 bytes (517 MiB) and web 8,052,736 bytes (7.7 MiB). No API memory limit events or kills. These are sample peaks. Production CPU, upload timing, HEIC worst case and memory competition with other apps remain unknown.
 
-## Lightsail preflight · 2026-12-28
+## Historical pre-migration Lightsail preflight · 2026-12-28
 
 - Confirmed the owner-supplied domain using strict SSH verification against an existing trusted key. The hostname matched the supplied private address. Dynamic public IPs should not be embedded in deployment files. No server or SSH configuration changed.
 - Linux x86-64, two logical CPUs, 412 MiB usable RAM, 158–168 MiB available across two snapshots and about 235 MiB swap already used. Root disk had 7.2 GiB free. The ARM64 test API peak alone exceeded this host’s total RAM. The sample is not an x86 benchmark. Do not rely on swap or a container limit to supply missing physical memory.
@@ -26,7 +26,22 @@ With one API CPU and 768 MiB, a synthetic 50 MP RGBA PNG reached the fake provid
 - Existing nginx serves both path prefixes over port 80. Public HTTP returned 200, HTTPS timed out and there was no 443 listener. Hold public delivery. Recommend evaluating 2 GiB RAM and a valid, renewable certificate for the domain with the owner. Recheck memory under representative load, DNS, inbound HTTPS, neighboring routes and proxy trust before deployment. No resize, DNS, certificate, firewall or nginx change authorized.
 - Both images also built locally for linux/amd64 under emulation. The API solved CDEHKLLNORST and web nginx passed its configuration test. No native performance or full x86-64 regression claim.
 
+## Replacement preflight · 2026-12-28 Eastern
+
+[Infrastructure handoff](../../Personal-Web-Infrastructure/docs/workflow/current-work.md) · [Inventory and strict access](../../Personal-Web-Infrastructure/docs/server-inventory.md) · [Review and bounded test](sprint-4-publication.md). Infrastructure links are local sibling-repository references.
+
+- DNS matched the documented static address. The full ED25519 fingerprint matched the replacement using temporary pinned trust and the regional identity. No persistent SSH change. Two x86-64 logical CPUs, 1,905 MiB total, 1,276–1,289 MiB available, zero of 2,047 MiB swap used, 46 GiB free on root. Docker 29.10.2 and Compose 5.8.1. These are idle snapshots. Native capacity is unverified.
+- TLS 1.3 verified with hostname and chain, certificate expires March 28, 2027 UTC. HTTP redirected with 308. Active renewal timer, matching HTTPS site hash and both application proxy routes present. Root, both apps, JS/CSS, both health routes and nine decks passed external GET checks. Known unhealthy Flashcards frontend probe unchanged. Sudoku solving was recorded during migration and was not repeated here. No OCR or live photo call.
+- Q-less returned 404. Ports 8002/8083 free at inspection. Proposed directory, snippet, test directory, project network and volume absent. Host registry entry present. Pull rights, actual trusted Docker peer and visitor separation on the host remain open. No remote test execution, transfers or changes.
+
+## Local Linux AMD64 candidates under ARM64 emulation
+
+The runtime diff since 1ebe48c was empty. The existing AMD64 images passed 14 no-key Chrome checks in a separate local Compose project. Confirmed both decoder versions, no x265 encoder, matching source hashes and no API key. All new photo checks used the offline adapter. Local production-style test stacks stopped. The real development ledger was inspected read-only and remains intact. Reconcile it before enabling a production key.
+
+**One-CPU combined checks failed.** A 50 MP decode and difficult solve returned 503 unavailable around 12.07 and 5.26 seconds respectively, consistent with the configured decoder and worker startup deadlines. A following known solve passed. No cgroup OOM or limit events. The five-photo Chrome check failed on the concurrent solve at 0380. Sequential replay through the API returned 200 for 0379, 0381 and 0382, and 503 around twelve seconds for 0378 and 0380. Earlier ARM64 success still stands. Emulation overhead is plausible but unproven.
+
+The staged isolated synthetic check passed on one emulated CPU, including both image types, a validated solve, exhaustion and recovery. A diagnostic run on two emulated CPUs passed the combined probe including a normal difficult-roll search timeout. Production remains limited to one CPU. No deadline changes. Require the proposed one-CPU native run before judging capacity. The synthetic fixtures do not replace full photo or physical phone acceptance.
+
 ## Outstanding
 
-- Resolve capacity and HTTPS first. Repeat the full delivery suite on the chosen target architecture. Verify device camera, mobile Safari, neighboring routes and actual running digests only when possible. Existing Sprint 3 accuracy limitations remain. No new live provider evaluation authorized.
-- Proposed v1.0.0. GitHub main verified at 17b637d. No tracked workflows, active local Git hooks or public GitHub Actions workflows found. External integrations remain unknown. Recheck before publication. Source action would be a fast-forward of main only. Proposed image names are ghcr.io/wmurphy41/q-less-solver-api:v1.0.0 and ghcr.io/wmurphy41/q-less-solver-web:v1.0.0. Hold image publication and deployment until host blockers are resolved and exact actions approved separately.
+Owner acceptance, native verification, authenticated package availability, remaining integration checks and all publication actions are pending. See the [publication review](sprint-4-publication.md). No Sprint 4 release, push, deployment or paid tests.
