@@ -1,8 +1,8 @@
 # Sprint 4 · Publication review · 2026-12-28 Eastern
 
-**Decision requested now — one temporary native verification only.** No source, image, deployment, paid recognition, infrastructure or landing-page action is included. [Evidence](sprint-4-results.md) · [Runbook](../deploy/README.md)
+**Native verification approved, passed and cleaned up.** The authorization is spent. Owner acceptance and all publication actions remain separate. [Evidence](sprint-4-results.md) · [Runbook](../deploy/README.md)
 
-## One bounded check before publishing
+## Approved test scope · completed once, no rerun authorized
 
 Use the replacement only, via the production domain and the [inventory access procedure](../../Personal-Web-Infrastructure/docs/server-inventory.md). Recheck DNS, full console-verified fingerprint, ports, free space, existing containers, swap and available memory. Abort on identity mismatch or a collision with any test path, image tag or container. Leave an already present shared layer alone. Allow one window of at most 15 minutes from first upload, including cleanup. Stop workload by minute ten.
 
@@ -14,7 +14,7 @@ Use the replacement only, via the production domain and the [inventory access pr
 
 ## Separate later decisions
 
-**Source.** Public GitHub main at `17b637d3f5c5e71fd6892992702a4b5a5dad9c91`. The six local commits before this review are e5680d6 (Sprint 3 publication record), 7720362 (design), 1ebe48c (implementation), 9346df3 (runbook), cc140ea (earlier preflight) and 910bb84 (pause). Include this review checkpoint only after review of the final SHA. Refresh `git log origin/main..HEAD`, diff, status, triggers and remote refs immediately before approval. Push only the approved full SHA to refs/heads/main as a normal fast-forward with follow-tags disabled. Verify remote SHA and checks. No Git tag, GitHub release, branch creation or automated deployment.
+**Source.** Public GitHub main at `17b637d3f5c5e71fd6892992702a4b5a5dad9c91`. The six local commits before the initial review are e5680d6 (Sprint 3 publication record), 7720362 (design), 1ebe48c (implementation), 9346df3 (runbook), cc140ea (earlier preflight) and 910bb84 (pause). The initial review is 5c14869, followed by this evidence checkpoint. Include both in the reviewed source range. The runtime tree is unchanged from 1ebe48c. Refresh `git log origin/main..HEAD`, diff, status, triggers and remote refs immediately before approval. Push only the approved full SHA to refs/heads/main as a normal fast-forward with follow-tags disabled. Verify remote SHA and checks. No Git tag, GitHub release, branch creation or automated deployment.
 
 No tracking divergence beyond local commits, tracked workflows, active local hooks or configured mirror found. Public GitHub returned zero workflows, runs, deployments, releases, rulesets, tip checks and statuses. Pages disabled. No remote tags. Authenticated webhook, app installation, deploy key, protection and Actions permission checks remain incomplete. Public API access was limited and the browser session expired. Do not infer absence of private integrations from public data.
 
@@ -27,7 +27,7 @@ No tracking divergence beyond local commits, tracked workflows, active local hoo
 
 Retag only the verified pair. Push each exact tag, record source revision, registry index or manifest digest, Linux amd64 child digest and config ID. Reinspect and pull by digest on the authorized client, compare identity and verify package visibility. For a partial push record what exists and hold deployment. No tag replacement. Host registry configuration exists but actual pull rights remain unverified.
 
-**Lightsail.** Only after native checks, owner acceptance and explicit deployment approval. Refresh preflight and confirm the exact digests and nginx diff. Create /home/ubuntu/q-less-solver (0700), project qless, network qless_default and volume qless_budget mounted at /data. Use [compose.yaml](../deploy/compose.yaml), mode-600 .env for digest-pinned image references and QLESS_PROXY_IP, and a separate protected api.env only when enabling paid service is explicitly approved. First run without a key. Reconcile same-month use before ledger initialization or migration. Preserve all existing reservations. Keep recognition disabled on any uncertainty. Never replace or reset a real ledger.
+**Lightsail.** Representative native capacity passed. Require owner acceptance and explicit deployment approval. Refresh preflight and confirm the exact digests and nginx diff. Create /home/ubuntu/q-less-solver (0700), project qless, network qless_default and volume qless_budget mounted at /data. Use [compose.yaml](../deploy/compose.yaml), mode-600 .env for digest-pinned image references and QLESS_PROXY_IP, and a separate protected api.env only when enabling paid service is explicitly approved. First run without a key. Reconcile same-month use before ledger initialization or migration. Preserve all existing reservations. Keep recognition disabled on any uncertainty. Never replace or reset a real ledger.
 
 Bind only 127.0.0.1 ports 8002 and 8083. Pull by digest, start this project only and verify health, real manual solving and keyless fallback. Observe the actual forwarding peer at the API socket and trust only that single address. Verify visitor separation and spoof resistance after recreation. Preserve the active HTTPS configuration in a restricted backup. Install [locations.conf](../deploy/locations.conf) as /etc/nginx/snippets/qless.conf and include it once inside the existing apex 443 server block of /etc/nginx/sites-available/ai-flashcards. Leave the HTTP redirect, ACME challenge, certificate configuration and other routes intact. Validate nginx before graceful reload. No landing-page change.
 
